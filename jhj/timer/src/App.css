@@ -1,0 +1,17 @@
+body {
+  margin: auto;
+  background-color: #e6f4fa;
+  font-family: 'IsYun', sans-serif;
+}
+
+.app{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin: 40px;
+  gap: 20px;
+}
+
+
+
