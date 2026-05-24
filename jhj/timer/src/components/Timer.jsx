@@ -23,22 +23,26 @@ function Timer() {
     };
   }, []);
 
-  useEffect(() => {
-    interval.current = setInterval(() => {
-      setCount((count) => {
-        if (count <= 1) {
-          clearInterval(interval.current);
-          return 0;
-        }
+useEffect(() => {
+  if (view !== "timer") return;
 
-        return cnt - 1;
-      });
-    }, 1000);
+  setCount(10);
 
-    return () => {
-      clearInterval(interval.current);
-    };
-  }, []);
+  interval.current = setInterval(() => {
+    setCount((cnt) => {
+      if (cnt <= 1) {
+        clearInterval(interval.current);
+        return 0;
+      }
+
+      return cnt - 1;
+    });
+  }, 1000);
+
+  return () => {
+    clearInterval(interval.current);
+  };
+}, [view]);
 
   let content;
 
@@ -69,7 +73,7 @@ function Timer() {
           </div>
         </div>
 
-        <div className="flex bg-gray-100 rounded-2xl text-3x font-bold text-center items-center justify-center w-70 h-15">
+        <div className="flex bg-gray-100 rounded-2xl text-3xl font-bold text-center items-center justify-center w-70 h-15">
           {count === 0 ? "시간 종료!" : `${count}초`}
         </div>
       </div>
@@ -78,7 +82,7 @@ function Timer() {
 
   return (
     <div className="app">
-      <h1 className="text-1xl text-blue-500">
+      <h1 className="text-xl text-blue-500">
         Timer
       </h1>
 
@@ -87,7 +91,7 @@ function Timer() {
         ✨실시간 시계 & 카운트다운 타이머✨
       </h1>
 
-      <p className="text-1xl text-gray-700">
+      <p className="text-xl text-gray-700">
         현재 시간과 카운트다운 타이머를 버튼으로 전환해 확인할 수 있습니다.
       </p>
 
