@@ -3,24 +3,29 @@ import { useState, useEffect } from "react";
 export default function Timer() {
   const [remaining, setRemaining] = useState(10);
 
-  useEffect(() => {
-    if (remaining <= 0) return;
+ useEffect(() => {
+  const intervalId = setInterval(() => {
+    setRemaining((prev) => {
+      if (prev <= 1) {
+        clearInterval(intervalId);
+        return 0;
+      }
 
-    const intervalId = setInterval(() => {
-      setRemaining((prev) => prev - 1);
-    }, 1000);
+      return prev - 1;
+    });
+  }, 1000);
 
-    return () => {
-      console.log("[Timer] cleanup: clearInterval 실행");
-      clearInterval(intervalId);
-    };
-  }, [remaining]);
+  return () => {
+    console.log("[Timer] cleanup: clearInterval 실행");
+    clearInterval(intervalId);
+  };
+}, []);
 
   return (
     <div className="bg-purple-50 rounded p-6">
-      <h2 className="text-lg font-bold">💣 카운트다운</h2>
+      <h2 className="font-ck text-lg font-bold">💣 카운트다운</h2>
 
-      <p className="text-sm font-mono mt-1">
+      <p className="font-ck text-sm mt-1">
         10초부터 0초까지 감소합니다
       </p>
 

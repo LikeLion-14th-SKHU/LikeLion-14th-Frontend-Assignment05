@@ -20,9 +20,9 @@ export default function Clock() {
   return (
     <div className="bg-purple-50 rounded p-6 relative">
 
-      <h2 className="text-lg font-bold">🕒 현재 시각</h2>
+      <h2 className="font-ck text-lg font-bold">🕒 현재 시각</h2>
 
-      <p className="text-sm">
+      <p className="font-ck text-sm">
         1초마다 시간이 업데이트됩니다
       </p>
 

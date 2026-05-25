@@ -10,7 +10,7 @@ export default function TimerPage() {
 
       <div className="bg-white p-6 rounded shadow-md w-full max-w-2xl">
         
-        <h1 className="text-2xl font-bold mt-2">
+        <h1 className="font-ck text-2xl font-bold mt-2">
           실시간 시계 & 카운트다운 타이머
         </h1>
 
