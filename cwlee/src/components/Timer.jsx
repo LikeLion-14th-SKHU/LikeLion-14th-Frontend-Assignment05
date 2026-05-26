@@ -8,9 +8,9 @@ export default function Timer() {
     useEffect(() => {
         const timerId = setInterval(() => {
             setSec((prev) => {
-                if (prev < 1) {
+                if (prev <= 1) {
                     clearInterval(timerId);
-                    console.log('타이머 정리됨');
+                    console.log('타이머 끝남');
                     return 0;
                 }
                 return prev - 1;

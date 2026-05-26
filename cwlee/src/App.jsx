@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { useFormState } from 'react-dom';
 import Timer from './components/Timer';
 import Clock from './components/Clock';
 
